@@ -1,5 +1,3 @@
-
-
 slint::include_modules!();
 
 pub fn start_app() -> Result<(), slint::PlatformError>{

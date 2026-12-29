@@ -1,4 +1,3 @@
-use std::io;
 use clap::Parser;
 
 mod cmd;
@@ -7,35 +6,24 @@ mod app;
 slint::include_modules!();
 
 #[derive(Parser)]
-#[command(name = "sayhi", about = "A Simple CLI Hello World")]
+#[command(name = "setwall", about = "A Wallpaper Setting Application")]
 struct Args{
     #[arg(short,long)]
-    name: String,
+    favorite: Option<u8>,
 }
 
-fn main(){
+fn main() -> Result<(), Box<dyn std::error::Error>>{
     
-    let argument = Args::parse();
-    println!("Hi, {}!", argument.name);
-
-}
-
-fn run() {
+    let setwall_arguments = Args::parse();
     
-    
-    
-    
-    let mut guess = String::new();
-
-    println!("Yes or no");
-    io::stdin()
-        .read_line(&mut guess)
-        .expect("ok");
-
-    if guess.trim() == String::from("hello") {
-        cmd::printperson(&mut guess);
-    } else{
-        let error = app::start_app();
+    match setwall_arguments.favorite {
+        Some(favorite) => {
+            let _result = cmd::set_wallpaper(&cmd::get_favorite_path(favorite)?)?;
+        }
+        None => {
+            let _error = app::start_app()?;
+        }
     }
 
+    Ok(())
 }
