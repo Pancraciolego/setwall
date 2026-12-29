@@ -1,11 +1,29 @@
 use std::io;
+use clap::Parser;
 
 mod cmd;
 mod app;
 
 slint::include_modules!();
 
-fn main() {
+#[derive(Parser)]
+#[command(name = "sayhi", about = "A Simple CLI Hello World")]
+struct Args{
+    #[arg(short,long)]
+    name: String,
+}
+
+fn main(){
+    
+    let argument = Args::parse();
+    println!("Hi, {}!", argument.name);
+
+}
+
+fn run() {
+    
+    
+    
     
     let mut guess = String::new();
 
